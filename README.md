@@ -6,11 +6,11 @@ Estado (TCEE): pensamiento económico, microeconomía, macroeconomía, economía
 internacional, y Unión Europea.
 
 - **Edición web**: <https://librovol1.arturolorenzo.com/>
-- **Identificador persistente (DOI)**: pendiente de asignación
+- **Identificador persistente (DOI)**: [10.5281/zenodo.24632732](https://doi.org/10.5281/zenodo.24632732)
 
 ## Cómo citarlo
 
-Lorenzo, J. A. (2026). *Lecciones de economía general e internacional* (Lecciones de economía, vol. 1; ed. web 1.0). Prometeo Económica. https://librovol1.arturolorenzo.com/
+Lorenzo, J. A. (2026). *Lecciones de economía general e internacional* (Lecciones de economía, vol. 1; ed. web 1.0). Prometeo Económica. https://doi.org/10.5281/zenodo.24632732
 
 GitHub ofrece la cita en otros formatos con el botón «Cite this repository» (a partir de `CITATION.cff`).
 
