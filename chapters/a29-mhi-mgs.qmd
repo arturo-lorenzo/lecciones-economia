@@ -261,7 +261,7 @@ La misma ecuación se obtiene por *programación dinámica* (Bellman, 1957), que
 
 $$V_t(a_t) = \max_{c_t} \left\{ u(c_t) + \beta\, V_{t+1}(a_{t+1}) \right\} \qquad \text{s.a.:} \; a_{t+1} = (1+r)\, a_t + y_t - c_t$$
 
-Su CPO, $du/dc_t = \beta\, dV_{t+1}/da_{t+1}$, iguala la utilidad marginal de consumir hoy al valor marginal descontado de ahorrar, y la condición de la envolvente, $dV_t/da_t = (1+r)\, du/dc_t$, mide el valor marginal de la riqueza por la utilidad marginal del consumo. Adelantando esta última un periodo y sustituyéndola en la CPO se obtiene de nuevo la ecuación de Euler (2). La ventaja del método aparece con incertidumbre, pues basta con sustituir $V_{t+1}$ por su valor esperado para que la ecuación de Euler se cumpla en esperanza, como en el modelo de Hall.
+Su CPO, $du/dc_t = \beta\, dV_{t+1}/da_{t+1}$, iguala la utilidad marginal de consumir hoy al valor marginal descontado de ahorrar, y la condición de la envolvente, $dV_t/da_t = (1+r)\, du/dc_t$, mide el valor marginal de la riqueza por la utilidad marginal del consumo. Adelantando esta última un periodo y sustituyéndola en la CPO se obtiene de nuevo la ecuación de Euler (2). La ventaja del método aparece con incertidumbre, pues basta con sustituir $V_{t+1}$ por su valor esperado para que la ecuación de Euler se cumpla en esperanza, como en el modelo de Hall. El Anexo A.1 reúne el procedimiento de ambos métodos y el del hamiltoniano.
 
 **CSO**: la concavidad estricta de $u$ hace estrictamente cóncava la utilidad intertemporal y la restricción es lineal, de modo que la ecuación de Euler, junto con la restricción presupuestaria, es necesaria y suficiente.
 
@@ -557,7 +557,7 @@ Equivale a la función de utilidad descontada de Samuelson, con el beneficio en 
 
 **Definición**: el *precio sombra* o valor marginal del capital, $q_t = \partial V_t / \partial K_t$, es el equivalente del valor marginal de la riqueza del consumidor, $dV_t/da_t$ (apartado 1.4.1), y muestra cuánto aumenta el valor de la empresa una unidad adicional de capital, medido en unidades de beneficio descontado.
 
-**Propiedades**: resume toda la información sobre el futuro que necesita la decisión de invertir y unifica los modelos de inversión. Así, en Jorgenson coincide con el precio del bien de capital, en Tobin es la *q* marginal y en Hotelling (Anexo A.1) es la renta de escasez del recurso.
+**Propiedades**: resume toda la información sobre el futuro que necesita la decisión de invertir y unifica los modelos de inversión. Así, en Jorgenson coincide con el precio del bien de capital, en Tobin es la *q* marginal y en Hotelling (Anexo A.2) es la renta de escasez del recurso.
 
 ### 2.3. La restricción tecnológica intertemporal
 
@@ -587,7 +587,7 @@ Las teorías de la demanda de inversión se desarrollan en el tema [A34](a34-dem
 
 #### 2.4.1. Modelo
 
-**Planteamiento**: el problema de la empresa se resuelve con el *principio del máximo de Pontryagin*:
+**Planteamiento**: el problema de la empresa se resuelve con el *principio del máximo de Pontryagin* (Anexo A.1):
 
 $$\max_{\{I(t),\, L(t)\}} \; V_0 = \int_0^{\infty} e^{-rt}\, \Pi(K, I, L)\, dt \qquad \text{s.a.:} \begin{cases} \dot{K} = I - \delta K \\ K_0 \text{ dado} \end{cases}$$
 
@@ -605,7 +605,7 @@ $$H = \Pi(K, I, L) + q\,(I - \delta K)$$
 
 **CSO**: las condiciones del principio del máximo son necesarias, y son además suficientes con beneficios cóncavos y costes de ajuste convexos[^a29-8].
 
-Los modelos siguientes son casos particulares de este problema. La regla de Hotelling (1931), que lo aplica a la extracción de un recurso agotable, se desarrolla en el Anexo A.1.
+Los modelos siguientes son casos particulares de este problema. La regla de Hotelling (1931), que lo aplica a la extracción de un recurso agotable, se desarrolla en el Anexo A.2.
 
 #### 2.4.2. Extensión: el consumidor-productor (Fisher, 1930; Hirshleifer, 1958)
 
@@ -1089,7 +1089,129 @@ Blanchard (2019) documenta que en las economías avanzadas el tipo de interés s
 
 ## Anexos
 
-### A.1. La regla de Hotelling
+### A.1. Resolución de problemas de optimización dinámica
+
+Los problemas intertemporales de este tema y de los que lo siguen comparten estructura y se resuelven con tres técnicas, el lagrangiano y la programación dinámica en tiempo discreto y el hamiltoniano en tiempo continuo. Este anexo reúne el procedimiento de cada una y la lectura económica de sus condiciones, con el problema del consumidor como ejemplo común.
+
+#### A.1.1. Estructura de un problema dinámico
+
+**Elementos**: un problema de optimización dinámica consta de cinco elementos:
+
+- *Función objetivo*: el agente maximiza la suma descontada de un flujo, la utilidad del consumidor o el beneficio de la empresa, con el factor $\beta^t$ en tiempo discreto y $e^{-\rho t}$ en tiempo continuo.
+
+- *Variable de control*: el agente la elige en cada periodo, como el consumo o la inversión.
+
+- *Variable de estado*: resume la situación heredada, como los activos o el capital, y solo cambia a través del control.
+
+- *Ecuación de estado*: liga el estado del periodo siguiente con el estado y el control actuales, como la restricción periodo a periodo del consumidor (apartado 1.3.1) o la ley de acumulación de la empresa (apartado 2.3).
+
+- *Condiciones de frontera*: fijan el estado inicial, que está dado, y limitan el estado final, con la condición terminal en horizonte finito y las de no-Ponzi y transversalidad en horizonte infinito (apartado 3.1).
+
+**Lógica de la resolución**: la ecuación de estado impide tratar el problema como una sucesión de problemas estáticos, porque cada decisión altera las posibilidades futuras. Las tres técnicas resuelven esa dependencia asignando al estado un precio sombra, que mide cuánto aumenta el objetivo con una unidad más de activos o de capital. Con ese precio, la decisión de cada periodo consiste en comparar el valor de usar hoy una unidad de recursos con el de trasladarla al futuro.
+
+#### A.1.2. Tiempo discreto: lagrangiano y programación dinámica
+
+**Planteamiento**: con la restricción periodo a periodo del apartado 1.3.1 en lugar de la restricción en valor presente, el problema del consumidor es
+
+$$\begin{aligned} &\max_{\{c_t,\, a_{t+1}\}} \; \sum_{t=0}^{T} \beta^t u(c_t), \qquad \beta \in (0, 1) \\ &\text{s.a.:} \begin{cases} c_t + (a_{t+1} - a_t) = y_t + r\, a_t, \qquad \forall\, t = 0, 1, \ldots, T \\ a_0 \text{ dado} \\ a_{T+1} \geq 0 \end{cases} \end{aligned}$$
+
+donde $c_t$ es el consumo (la variable de control), $a_t$ los activos al inicio del periodo $t$ (la variable de estado), $y_t$ la renta, $r$ el tipo de interés y $\beta$ el factor de descuento. El lagrangiano asigna un multiplicador a la restricción de cada periodo:
+
+$$\mathcal{L} = \sum_{t=0}^{T} \beta^t \left\{ u(c_t) + \lambda_t \left[ y_t + (1+r)\, a_t - c_t - a_{t+1} \right] \right\}$$
+
+donde $\lambda_t$ es el multiplicador de la restricción del periodo $t$, medido en utilidad de ese mismo periodo.
+
+**CPO**: con solución interior y las restricciones agotadas, por el método de Lagrange, se deriva respecto al consumo de cada periodo y a los activos que se trasladan al siguiente:
+
+$$\begin{aligned} \frac{\partial \mathcal{L}}{\partial c_t} &= \beta^t \left( \frac{du}{dc_t} - \lambda_t \right) = 0 \;\Rightarrow\; \frac{du}{dc_t} = \lambda_t \\ \frac{\partial \mathcal{L}}{\partial a_{t+1}} &= -\beta^t \lambda_t + \beta^{t+1} (1+r)\, \lambda_{t+1} = 0 \;\Rightarrow\; \lambda_t = \beta\,(1+r)\,\lambda_{t+1} \end{aligned}$$
+
+La primera condición, la del control, iguala la utilidad marginal del consumo al precio sombra de los recursos del periodo, de modo que consumir una unidad más vale lo mismo que conservarla. La segunda, la del estado, vale para todo $t < T$ y es una condición de arbitraje, pues una unidad de activos mantenida un periodo se convierte en $1+r$ unidades, cuyo valor descontado ha de igualar al de la unidad a la que se renuncia hoy. Sustituyendo la primera en la segunda se elimina el multiplicador y resulta la ecuación de Euler (2). En el último periodo, como $\lambda_T > 0$, dejar activos sin consumir no es óptimo y $a_{T+1} = 0$.
+
+**CSO**: la concavidad estricta de $u$ y la linealidad de las restricciones hacen que estas condiciones, junto con las de frontera, sean necesarias y suficientes.
+
+**Programación dinámica**: la ecuación de Bellman del apartado 1.4.1 conduce a las mismas condiciones. Su condición de la envolvente, $dV_t/da_t = (1+r)\,\lambda_t$, muestra que el multiplicador es el valor marginal de los recursos del periodo, ya que cada unidad de activos aporta $1+r$ unidades de recursos. El lagrangiano es más directo cuando se busca la senda completa. La ecuación de Bellman, en cambio, da la decisión de cada periodo en función del estado, lo que la hace preferible con incertidumbre.
+
+**Extensiones**: con incertidumbre, el valor futuro se sustituye por su esperanza y la condición del estado pasa a ser $\lambda_t = \beta\, \mathbb{E}_t[(1+r_{t+1})\, \lambda_{t+1}]$, que da la ecuación de Euler estocástica del paseo aleatorio (apartado 1.4.2) y de los modelos del ciclo real (tema [A42](a42-ciclos.qmd), apartado 2.2). Con horizonte infinito, la condición terminal se sustituye por las de no-Ponzi y transversalidad (apartado 3.1).
+
+#### A.1.3. Tiempo continuo: el hamiltoniano
+
+**Planteamiento**: el mismo problema, en tiempo continuo y con horizonte infinito, es
+
+$$\begin{aligned} &\max_{\{c\}} \; \int_0^{\infty} e^{-\rho t}\, u(c)\, dt, \qquad \rho > 0 \\ &\text{s.a.:} \begin{cases} c + \dot{a} = y + r a \\ a_0 \text{ dado} \\ \lim_{t \to \infty} \lambda(t)\, a(t) \geq 0 \end{cases} \end{aligned}$$
+
+donde $c$ es el consumo (la variable de control), $a$ los activos (la variable de estado), $\dot{a}$ su variación por unidad de tiempo, $y$ la renta, $r$ el tipo de interés y $\rho$ la tasa de preferencia temporal. La condición de no-Ponzi se escribe con la *variable de coestado* o multiplicador dinámico, $\lambda$ (tema [A43](a43-crecimiento-i.qmd), apartado 3.2). El hamiltoniano en valor presente u origen suma al flujo descontado del objetivo la variación del estado valorada con esa variable:
+
+$$\mathcal{H} = e^{-\rho t}\, u(c) + \lambda\,(y + r a - c)$$
+
+donde $\lambda$ es el precio sombra de los activos, es decir, lo que vale en el momento 0 disponer de una unidad más de activos en el momento $t$.
+
+**CPO**: por el principio del máximo de Pontryagin, la senda óptima cumple tres condiciones:
+
+$$\begin{aligned} \frac{\partial \mathcal{H}}{\partial c} &= 0 \;\Rightarrow\; e^{-\rho t}\, \frac{du}{dc} = \lambda \\ \frac{\partial \mathcal{H}}{\partial a} &= -\dot{\lambda} \;\Rightarrow\; r \lambda = -\dot{\lambda} \\ \lim_{t \to \infty} \lambda(t)\, a(t) &= 0 \end{aligned}$$
+
+La primera condición, la del control, iguala la utilidad marginal descontada del consumo al precio sombra de los activos. La segunda, la del coestado, traslada al tiempo continuo la condición de arbitraje del caso discreto. Según ella, el precio sombra medido en el origen cae a la tasa $r$, porque una unidad de activos disponible en el momento 0 equivale, con sus intereses, a $e^{rt}$ unidades en $t$. La tercera es la condición de transversalidad, con la que la de no-Ponzi se cumple con igualdad en el óptimo.
+
+Derivando la primera respecto al tiempo y sustituyendo la segunda resulta la ecuación de Euler en tiempo continuo o *ecuación de Keynes-Ramsey*, que con la función isoelástica del apartado 1.2.2 es
+
+$$\frac{\dot{c}}{c} = \frac{r - \rho}{\theta}, \qquad \theta > 0$$
+
+donde $\theta$ es el coeficiente de aversión relativa al riesgo, inverso de la ESI. El consumo crece si $r > \rho$ y decrece si $r < \rho$, como en el perfil de la senda del apartado 1.4.1.
+
+**CSO**: el hamiltoniano es estrictamente cóncavo en $c$ y lineal en $a$, por lo que las tres condiciones son necesarias y suficientes (Mangasarian, 1966).
+
+**Valor corriente**: el hamiltoniano puede medirse también en unidades del momento $t$, con la variable de coestado capitalizada, $q = e^{\rho t} \lambda$:
+
+$$H = u(c) + q\,(y + r a - c)$$
+
+donde $q$ es el precio sombra de los activos medido en el momento $t$. Sus condiciones de primer orden son
+
+$$\begin{aligned} \frac{\partial H}{\partial c} &= 0 \;\Rightarrow\; \frac{du}{dc} = q \\ \frac{\partial H}{\partial a} &= \rho q - \dot{q} \;\Rightarrow\; r q = \rho q - \dot{q} \\ \lim_{t \to \infty} e^{-\rho t}\, q(t)\, a(t) &= 0 \end{aligned}$$
+
+Las dos formulaciones son equivalentes y dan la misma ecuación de Euler. La de valor corriente elimina el factor de descuento de las condiciones y es la habitual cuando el precio sombra tiene interpretación propia, como la *q* de Tobin (apartado 2.4.4). En ese modelo la tasa de descuento es el tipo de interés y la condición del estado, $\partial H/\partial K = rq - \dot{q}$, se lee como una ecuación de valoración de activos, $rq = \partial H/\partial K + \dot{q}$, en la que el rendimiento exigido al capital iguala lo que este rinde más su ganancia de capital.
+
+#### A.1.4. Procedimiento y lectura de las condiciones
+
+**Procedimiento**: los problemas dinámicos del temario se resuelven en cinco pasos:
+
+1. *Identificación*: se distinguen las variables de control y de estado, la ecuación de estado y las condiciones de frontera.
+
+2. *Función auxiliar*: se forma el lagrangiano, con un multiplicador por periodo, o el hamiltoniano, con una variable de coestado por cada variable de estado.
+
+3. *Condiciones de primer orden*: se deriva respecto a cada control y respecto a cada estado, que en tiempo discreto es el del periodo siguiente y en tiempo continuo da la ecuación del coestado.
+
+4. *Ecuación de Euler*: se elimina el precio sombra entre ambas condiciones, lo que da el perfil de la senda del control.
+
+5. *Nivel de la senda*: la ecuación de estado y las condiciones de frontera seleccionan, entre las sendas que cumplen la ecuación de Euler, la que agota los recursos.
+
+**Lectura**: cada condición excluye una reasignación ventajosa, la del control dentro del periodo, la del estado entre periodos consecutivos y la de transversalidad al final del horizonte, y por eso las tres juntas caracterizan el óptimo. La condición del estado tiene siempre la forma de una condición de arbitraje entre activos, como la regla de Hotelling (Anexo A.2).
+
+**Dinámica**: la ecuación de Euler y la ecuación de estado forman un sistema dinámico en el control y el estado. El estado inicial está dado, pero el control inicial es libre, y lo fijan las condiciones de frontera, que descartan las sendas divergentes. En los diagramas de fases, la economía se sitúa así sobre la única trayectoria estable (*saddle path*), como en el modelo de Ramsey-Cass-Koopmans (tema [A43](a43-crecimiento-i.qmd), apartado 3.2) y en el modelo *q* (tema [A34](a34-demanda-inversion.qmd), apartado 2.3).
+
+#### A.1.5. Correspondencia entre técnicas y uso en el temario
+
+La tabla -@tbl-a29-dinamica pone en paralelo las condiciones del problema del consumidor en tiempo discreto y en tiempo continuo.
+
+| | Tiempo discreto | Tiempo continuo |
+|---|---|---|
+| Descuento | $\beta^t$, con $\beta = 1/(1+\rho)$ | $e^{-\rho t}$ |
+| Ecuación de estado | $c_t + (a_{t+1} - a_t) = y_t + r\, a_t$ | $c + \dot{a} = y + r a$ |
+| Precio sombra | $\lambda_t$ | $\lambda$ en valor presente y $q = e^{\rho t} \lambda$ en valor corriente |
+| Condición del control | $du/dc_t = \lambda_t$ | $du/dc = q$ |
+| Condición del estado | $\lambda_t = \beta\,(1+r)\,\lambda_{t+1}$ | $\dot{q} = (\rho - r)\, q$ |
+| Ecuación de Euler | $du/dc_t = \beta\,(1+r)\, du/dc_{t+1}$ | $\dot{c}/c = (r - \rho)/\theta$, con utilidad isoelástica |
+| Condición terminal | $a_{T+1} = 0$ o transversalidad | Transversalidad |
+
+: Condiciones de óptimo del consumidor en tiempo discreto y en tiempo continuo. {#tbl-a29-dinamica}
+
+**Uso en el temario**: las tres formulaciones reaparecen en los temas siguientes:
+
+- *Lagrangiano en tiempo discreto*: resuelve las teorías del consumo (tema [A33](a33-demanda-consumo.qmd), apartado 2.1), los modelos del ciclo real (temas [A06](a06-nmc.qmd), apartado 2.2, [A42](a42-ciclos.qmd), apartado 2.2, y [A38](a38-politica-fiscal.qmd), apartado 1.2), el problema de los hogares de la nueva economía keynesiana (tema [A07](a07-nek.qmd), Anexo A.1) y el modelo intertemporal de la balanza de pagos (tema [B12](b12-ajuste-bp.qmd), apartado 3.1).
+
+- *Hamiltoniano en valor presente*: se emplea en la demanda de inversión sin costes de ajuste (tema [A34](a34-demanda-inversion.qmd), apartado 2.1) y en el modelo de Ramsey-Cass-Koopmans (temas [A43](a43-crecimiento-i.qmd), apartado 3.2, y [A38](a38-politica-fiscal.qmd), apartado 3.2).
+
+- *Hamiltoniano en valor corriente*: aparece en la *q* de Tobin (apartado 2.4.4 y tema [A34](a34-demanda-inversion.qmd), apartado 2.3), en la regla de Hotelling (Anexo A.2 y tema [B31](b31-ma-bpg.qmd), apartado 2.1.1) y en el modelo de Uzawa-Lucas (tema [A44](a44-crecimiento-ii.qmd), apartado 2.2).
+
+### A.2. La regla de Hotelling
 
 La regla de Hotelling se obtiene como solución del problema de control óptimo de una empresa que extrae un recurso agotable. Este problema es un caso particular del problema de inversión del apartado 2.4, en el que el *stock* que la empresa gestiona es un yacimiento y no su capital.
 
@@ -1137,7 +1259,7 @@ $$H = [p(t) - c]\, x(t) - q(t)\, x(t)$$
 
 - *Limitaciones*: empíricamente, los precios de la mayoría de las materias primas no crecen sistemáticamente al tipo de interés. Esta desviación se atribuye al progreso técnico en la extracción, al descubrimiento de nuevas reservas y al poder de mercado de los productores.
 
-### A.2. Ejemplos resueltos
+### A.3. Ejemplos resueltos
 
 **Ejemplo: demanda de consumo intertemporal con elasticidad de sustitución constante**
 
